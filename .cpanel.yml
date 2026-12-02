@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/mdradyan/mdradyan-agency/
+    - /bin/rm -rf ${DEPLOYPATH}.output
+    - /bin/cp -R .output ${DEPLOYPATH}
+    - /bin/mkdir -p ${DEPLOYPATH}.output/server/tmp
+    - /usr/bin/touch ${DEPLOYPATH}.output/server/tmp/restart.txt

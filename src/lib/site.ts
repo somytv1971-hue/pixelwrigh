@@ -1,5 +1,5 @@
 export const site = {
-  name: "Pixelwright",
+  name: "Md Radyan",
   tagline: "Digital design & development agency",
   email: "",
   phone: "",
