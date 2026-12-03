@@ -37,7 +37,7 @@ export function Magnetic({
   );
 }
 
-/** 3D tilt + inner parallax used on media cards. */
+
 export function Tilt({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const rx = useSpring(useMotionValue(0), { stiffness: 180, damping: 20 });
