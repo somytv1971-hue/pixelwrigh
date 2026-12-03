@@ -30,9 +30,7 @@ import {
 import { Markdown } from "@/components/site/Markdown";
 import { readingTime, uploadMedia } from "@/lib/content";
 
-/**
- * Converts initial Markdown content to HTML so older posts can be rendered visually
- */
+
 function markdownToHtml(md: string): string {
   if (!md) return "<p><br></p>";
   if (/<(p|h1|h2|h3|h4|h5|h6|div|video|iframe|blockquote|ul|ol|table|strong|em|img|hr)\b[^>]*>/i.test(md)) {
@@ -420,11 +418,10 @@ export function MarkdownEditor({
               e.stopPropagation();
               setHeadingOpen((o) => !o);
             }}
-            className={`flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors ${
-              headingOpen
-                ? "bg-secondary text-foreground"
-                : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-            }`}
+            className={`flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors ${headingOpen
+              ? "bg-secondary text-foreground"
+              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+              }`}
           >
             <Heading className="h-4 w-4 text-primary" />
             <span>Heading</span>
@@ -661,27 +658,24 @@ export function MarkdownEditor({
           <button
             type="button"
             onClick={() => setMode("visual")}
-            className={`rounded-md px-2.5 py-1 transition-all ${
-              mode === "visual" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-            }`}
+            className={`rounded-md px-2.5 py-1 transition-all ${mode === "visual" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+              }`}
           >
             Visual
           </button>
           <button
             type="button"
             onClick={() => setMode("code")}
-            className={`rounded-md px-2.5 py-1 transition-all ${
-              mode === "code" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-            }`}
+            className={`rounded-md px-2.5 py-1 transition-all ${mode === "code" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+              }`}
           >
             HTML / Code
           </button>
           <button
             type="button"
             onClick={() => setMode("preview")}
-            className={`flex items-center gap-1 rounded-md px-2.5 py-1 transition-all ${
-              mode === "preview" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-            }`}
+            className={`flex items-center gap-1 rounded-md px-2.5 py-1 transition-all ${mode === "preview" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+              }`}
           >
             <Eye className="h-3.5 w-3.5" />
             <span>Preview</span>
@@ -758,18 +752,16 @@ export function MarkdownEditor({
               <button
                 type="button"
                 onClick={() => setVideoTab("url")}
-                className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${
-                  videoTab === "url" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
-                }`}
+                className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${videoTab === "url" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+                  }`}
               >
                 Video Link (YouTube / Vimeo / MP4)
               </button>
               <button
                 type="button"
                 onClick={() => setVideoTab("upload")}
-                className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${
-                  videoTab === "upload" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
-                }`}
+                className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${videoTab === "upload" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+                  }`}
               >
                 Upload Video File
               </button>
@@ -885,18 +877,16 @@ export function MarkdownEditor({
               <button
                 type="button"
                 onClick={() => setImageTab("upload")}
-                className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${
-                  imageTab === "upload" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
-                }`}
+                className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${imageTab === "upload" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+                  }`}
               >
                 Upload Image File
               </button>
               <button
                 type="button"
                 onClick={() => setImageTab("url")}
-                className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${
-                  imageTab === "url" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
-                }`}
+                className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${imageTab === "url" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground"
+                  }`}
               >
                 Image URL
               </button>
