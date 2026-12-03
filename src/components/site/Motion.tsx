@@ -84,7 +84,6 @@ export function Parallax({
   );
 }
 
-/** Cuberto page-load wipe: a gradient curtain sliding away on every route change. */
 export function PageTransition({ routeKey }: { routeKey: string }) {
   return (
     <motion.div
