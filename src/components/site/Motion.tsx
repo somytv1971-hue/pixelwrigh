@@ -65,7 +65,6 @@ export function Tilt({ children, className }: { children: ReactNode; className?:
   );
 }
 
-/** Scroll-linked parallax wrapper (moves content as the section passes the viewport). */
 export function Parallax({
   children,
   distance = 60,
