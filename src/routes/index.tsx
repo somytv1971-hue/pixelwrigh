@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 function Marquee() {
   const items = ["Websites", "E-commerce", "SaaS", "Automation", "AI assistants", "Branding", "Motion"];
   return (
-    <div className="group border-y border-border py-5">
+    <div className="group overflow-hidden border-y border-border py-5">
       <div className="flex w-max animate-marquee gap-10 group-hover:[animation-play-state:paused]">
         {[...items, ...items, ...items, ...items].map((item, i) => (
           <span key={`${item}-${i}`} className="font-display text-xl font-semibold text-muted-foreground">
@@ -67,9 +67,8 @@ function HeroLabelReel() {
           key={s.label}
           type="button"
           onClick={() => setI(idx)}
-          className={`relative text-xs font-semibold uppercase tracking-[0.22em] transition-colors duration-300 ${
-            idx === i ? "text-white" : "text-white/35 hover:text-white/55"
-          }`}
+          className={`relative text-xs font-semibold uppercase tracking-[0.22em] transition-colors duration-300 ${idx === i ? "text-white" : "text-white/35 hover:text-white/55"
+            }`}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -204,9 +203,8 @@ function ClientCard({
   return (
     <motion.figure
       style={{ x, y, rotate, opacity, scale, zIndex: 10 - index }}
-      className={`relative flex min-h-64 flex-col justify-between border border-border p-7 md:min-h-72 ${
-        index % 2 === 1 ? "bg-accent" : "bg-secondary"
-      } ${isLowerCard ? "md:col-start-2" : ""}`}
+      className={`relative flex min-h-64 flex-col justify-between border border-border p-7 md:min-h-72 ${index % 2 === 1 ? "bg-accent" : "bg-secondary"
+        } ${isLowerCard ? "md:col-start-2" : ""}`}
     >
       <span className="font-display text-4xl leading-none text-foreground/25">”</span>
       <blockquote className="mt-4 text-sm leading-relaxed text-foreground/80">{testimonial.quote}</blockquote>
