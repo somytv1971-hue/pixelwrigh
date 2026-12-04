@@ -47,11 +47,18 @@ function Chip({
   );
 }
 
+const labelClass = "text-sm font-medium text-[#2c4a70] dark:text-foreground";
+const inputClass =
+  "mt-2 w-full rounded-2xl border border-[#b9cde2] bg-white/80 px-4 py-3.5 text-base text-foreground outline-none transition-colors placeholder:text-[#8ea6bf] focus:border-primary dark:border-border dark:bg-background/50 dark:placeholder:text-muted-foreground/60";
+
 function Contact() {
   const [selected, setSelected] = useState<string[]>([]);
   const [budget, setBudget] = useState<string>("");
   const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [website, setWebsite] = useState("");
   const [details, setDetails] = useState("");
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
@@ -62,10 +69,17 @@ function Contact() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !details.trim()) {
-      toast.error("Name, email and project details are required.");
+    if (!name.trim() || !email.trim() || !phone.trim() || !details.trim()) {
+      toast.error("Full name, email, phone and project details are required.");
       return;
     }
+    const metaLines = [
+      company.trim() ? `Company: ${company.trim()}` : null,
+      `Phone: ${phone.trim()}`,
+      website.trim() ? `Website: ${website.trim()}` : null,
+    ].filter(Boolean);
+    const fullMessage = `${metaLines.join("\n")}\n\n${details.trim()}`;
+
     setSending(true);
     try {
       await sendLead({
@@ -74,7 +88,7 @@ function Contact() {
           email: email.trim(),
           interests: selected,
           budget: budget || null,
-          message: details.trim(),
+          message: fullMessage,
         },
       });
     } catch {
@@ -86,7 +100,10 @@ function Contact() {
     setDone(true);
     toast.success("Thanks! We'll get back to you within one business day.");
     setName("");
+    setCompany("");
     setEmail("");
+    setPhone("");
+    setWebsite("");
     setDetails("");
     setSelected([]);
     setBudget("");
@@ -113,36 +130,74 @@ function Contact() {
             </div>
           </fieldset>
 
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
+              <label className="block">
+                <span className={labelClass}>Full name *</span>
+                <input
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Jane Smith"
+                  className={inputClass}
+                />
+              </label>
+              <label className="block">
+                <span className={labelClass}>Company</span>
+                <input
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  placeholder="Acme Ltd"
+                  className={inputClass}
+                />
+              </label>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <label className="block">
+                <span className={labelClass}>Email *</span>
+                <input
+                  required
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="jane@acme.com"
+                  className={inputClass}
+                />
+              </label>
+              <label className="block">
+                <span className={labelClass}>Phone *</span>
+                <input
+                  required
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+353 87 123 4567"
+                  className={inputClass}
+                />
+              </label>
+            </div>
+
             <label className="block">
-              <span className="text-sm font-medium text-muted-foreground">Your name</span>
+              <span className={labelClass}>Website</span>
               <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Jane Doe"
-                className="mt-3 w-full border-b border-border bg-transparent pb-3 text-lg outline-none transition-colors focus:border-primary"
-              />
-            </label>
-            <label className="block">
-              <span className="text-sm font-medium text-muted-foreground">Your email</span>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="jane@company.com"
-                className="mt-3 w-full border-b border-border bg-transparent pb-3 text-lg outline-none transition-colors focus:border-primary"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                placeholder="yoursite.com"
+                className={inputClass}
               />
             </label>
           </div>
 
           <label className="block">
-            <span className="text-sm font-medium text-muted-foreground">Tell us about your project</span>
+            <span className={labelClass}>Tell us about your project *</span>
             <textarea
+              required
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               rows={4}
               placeholder="Goals, timeline, links to anything relevant..."
-              className="mt-3 w-full resize-none border-b border-border bg-transparent pb-3 text-lg outline-none transition-colors focus:border-primary"
+              className={`${inputClass} resize-none`}
             />
           </label>
 

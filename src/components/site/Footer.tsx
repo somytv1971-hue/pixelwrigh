@@ -69,9 +69,6 @@ export function Footer() {
             <Link to="/blog" className="text-white/70 transition-colors hover:text-white">
               Blog
             </Link>
-            <Link to="/our-work" className="text-white/70 transition-colors hover:text-white">
-              Our work
-            </Link>
             <Link
               to="/services/$slug"
               params={{ slug: "automation" }}

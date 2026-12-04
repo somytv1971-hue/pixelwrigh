@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { automationChildren } from "@/lib/site";
 
 export type Post = Database["public"]["Tables"]["posts"]["Row"];
 export type Project = Database["public"]["Tables"]["projects"]["Row"];
@@ -63,7 +64,11 @@ export async function fetchProjects(serviceSlug?: string) {
       .eq("status", "published")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
-    if (serviceSlug) query = query.eq("service_slug", serviceSlug);
+    if (serviceSlug === "automation") {
+      query = query.in("service_slug", ["automation", ...automationChildren.map((c) => c.slug)]);
+    } else if (serviceSlug) {
+      query = query.eq("service_slug", serviceSlug);
+    }
     const { data, error } = await query;
     if (error) {
       console.warn("[content] fetchProjects error:", error.message);

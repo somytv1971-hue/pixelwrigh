@@ -155,11 +155,11 @@ function Hero() {
           </Magnetic>
           <Magnetic>
             <Link
-              to="/our-work"
+              to="/services"
               className="group relative flex items-center overflow-hidden rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm"
             >
               <span className="absolute inset-0 translate-y-full bg-white/10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
-              <span className="relative">See our work</span>
+              <span className="relative">Explore services</span>
             </Link>
           </Magnetic>
         </motion.div>
@@ -321,9 +321,6 @@ function Index() {
           <Reveal>
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <h2 className="display-xl min-w-0 text-4xl sm:text-6xl"><Words text="Selected work" /></h2>
-              <Link to="/our-work" className="text-sm font-semibold underline underline-offset-4">
-                All projects
-              </Link>
             </div>
           </Reveal>
           <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2">
