@@ -61,7 +61,6 @@ export function Words({
   );
 }
 
-/** Character-level shuffle-in used for smaller eyebrow/label text. */
 export function Chars({ text, className }: { text: string; className?: string }) {
   return (
     <motion.span

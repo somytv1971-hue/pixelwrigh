@@ -45,7 +45,7 @@ function markdownToHtml(md: string): string {
     .replace(/^###\s+(.*)$/gim, "<h3>$1</h3>")
     .replace(/^##\s+(.*)$/gim, "<h2>$1</h2>")
     .replace(/^#\s+(.*)$/gim, "<h1>$1</h1>")
-    // Bold, Italic, Strike
+
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/__(.*?)__/g, "<strong>$1</strong>")
     .replace(/\*(.*?)\*/g, "<em>$1</em>")
