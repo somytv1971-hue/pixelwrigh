@@ -44,7 +44,7 @@ jobs:
           protocol: ftps
           timeout: 120000
           local-dir: ./.output/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './mdradyan-agency/.output/' }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './.output/' }}
           exclude: |
             **/.git*
             **/.git*/**
