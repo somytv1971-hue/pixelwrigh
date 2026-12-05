@@ -201,19 +201,19 @@ export const processSteps = [
 export const testimonials = [
   {
     quote:
-      "Pixelwright completed a rebranding of our company website. The quality of the team's work exceeded my expectations, and since completion we have won a number of awards.",
+      "mdradyan completed a rebranding of our company website. The quality of the team's work exceeded my expectations, and since completion we have won a number of awards.",
     client: "Zelt",
     role: "HR platform",
   },
   {
     quote:
-      "We worked with the Pixelwright team over a several month project on a complete website rehaul, that included new copy, design, and code. Several things stood out in our interaction.",
+      "We worked with the mdradyan team over a several month project on a complete website rehaul, that included new copy, design, and code. Several things stood out in our interaction.",
     client: "LoanPro",
     role: "Modern credit platform",
   },
   {
     quote:
-      "Pixelwright was engaged in developing our website and additional marketing materials, including theming and various creative assignments. Their efforts were highly satisfactory.",
+      "mdradyan was engaged in developing our website and additional marketing materials, including theming and various creative assignments. Their efforts were highly satisfactory.",
     client: "Potion",
     role: "Video personalisation",
   },
