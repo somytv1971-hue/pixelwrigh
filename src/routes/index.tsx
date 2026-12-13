@@ -111,7 +111,7 @@ function Hero() {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.05 }}
           className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/70 backdrop-blur-md"
         >
           <span className="h-2 w-2 rounded-full bg-gradient-to-r from-violet to-fuchsia" />
@@ -129,7 +129,7 @@ function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.75, duration: 0.8 }}
+          transition={{ delay: 0.15, duration: 0.5 }}
           className="mx-auto mt-7 max-w-xl text-base text-white/60 sm:text-lg"
         >
           We design and build digital products, brands and websites for companies ready to move beyond the
@@ -139,7 +139,7 @@ function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.8 }}
+          transition={{ delay: 0.25, duration: 0.5 }}
           className="mt-10 flex flex-wrap justify-center gap-3"
         >
           <Magnetic>
@@ -167,7 +167,7 @@ function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
+          transition={{ delay: 0.35, duration: 0.5 }}
         >
           <HeroLabelReel />
         </motion.div>

@@ -60,8 +60,8 @@ export function TechBackground() {
 
     const initNodes = () => {
       nodes = [];
-      const density = Math.floor((width * height) / 14000);
-      const count = Math.min(Math.max(density, 45), 110);
+      const density = Math.floor((width * height) / 30000);
+      const count = Math.min(Math.max(density, 25), 55);
 
       for (let i = 0; i < count; i++) {
         const x = Math.random() * width;
@@ -143,7 +143,7 @@ export function TechBackground() {
         ctx.arc(n.x, n.y, n.radius * pulse, 0, Math.PI * 2);
         ctx.fillStyle = n.color;
         ctx.shadowColor = n.color;
-        ctx.shadowBlur = 8;
+        ctx.shadowBlur = 0;
         ctx.fill();
         ctx.restore();
       }
