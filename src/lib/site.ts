@@ -9,9 +9,9 @@ export const site = {
   year: 2026,
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61593384363062" },
-    { label: "Instagram", href: "https://www.instagram.com/pixel_wright/" },
+    { label: "Instagram", href: "https://www.instagram.com/mdradyan30/" },
     { label: "Twitter", href: "https://x.com/MdRisuan" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/md-radyan20" },
   ],
 };
 
@@ -226,10 +226,10 @@ export const testimonials = [
 ];
 
 export const clientStats = [
-  { value: "15+", label: "Years of experience" },
-  { value: "Awarded", label: "Recognized by leading design awards" },
-  { value: "300+", label: "Projects delivered worldwide" },
+  { value: "3 Years", label: "Modern-stack development" },
+  { value: "Full-Stack", label: "React, Next.js, Node.js & AI automation" },
+  { value: "5 Live", label: "Web GIS projects + SaaS & automation builds" },
 ];
 
 export const whyCopy =
-  "For over 15 years, we've been helping startups, scale-ups and global companies transform ambitious ideas into successful digital products. Our work has earned international recognition, but what matters most to us is building long-term partnerships and delivering measurable business value.";
+  "We help startups, scale-ups and global companies transform ambitious ideas into successful digital products — modern websites, SaaS platforms and AI automation built with React, Next.js and Node.js. What matters most to us is building long-term partnerships and delivering measurable business value.";

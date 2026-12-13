@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Pixelwright is a digital design and development studio building websites, e-commerce, SaaS products and AI automation.",
+          "Md Radyan is a digital design and development studio building websites, e-commerce, SaaS products and AI automation.",
       },
       { name: "author", content: site.name },
       { name: "google-site-verification", content: "jeWFAVQi7kz9JS2WXf8eMeGrxl8WndF1yKBpqFg2hDY" },
@@ -125,7 +125,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <meta name="google-site-verification" content="jeWFAVQi7kz9JS2WXf8eMeGrxl8WndF1yKBpqFg2hDY" />
-        <title>Pixelwright — Digital design &amp; development agency</title>
+        <title>Md Radyan — Web Development, SaaS &amp; AI Automation</title>
         <link rel="icon" type="image/png" href="/pixelwright.png" />
         <link rel="icon" type="image/svg+xml" href="/pixelwright.svg" />
         <link rel="shortcut icon" type="image/png" href="/pixelwright.png" />
