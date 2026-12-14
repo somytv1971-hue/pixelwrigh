@@ -23,6 +23,7 @@ export const Route = createFileRoute("/blog/$slug")({
       { property: "og:title", content: post.title },
       { property: "og:description", content: (post.excerpt ?? post.title).slice(0, 155) },
       { property: "article:published_time", content: post.published_at ?? post.created_at },
+      { property: "og:url", content: `${site.url}/blog/${post.slug}` },
     ];
     if (post.cover_url?.startsWith("https://")) {
       meta.push(
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { name: "twitter:image", content: post.cover_url },
       );
     }
-    return { meta };
+    return { meta, links: [{ rel: "canonical", href: `${site.url}/blog/${post.slug}` }] };
   },
   component: BlogPost,
 });

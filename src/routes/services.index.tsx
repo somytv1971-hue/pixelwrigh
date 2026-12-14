@@ -15,6 +15,7 @@ export const Route = createFileRoute("/services/")({
       { property: "og:title", content: `Services — ${site.name}` },
       { property: "og:description", content: "Websites, commerce, SaaS and automation services." },
     ],
+    links: [{ rel: "canonical", href: `${site.url}/services` }],
   }),
   component: ServicesIndex,
 });

@@ -16,6 +16,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: `About — ${site.name}` },
       { property: "og:description", content: "A global remote studio obsessed with craft and outcomes." },
     ],
+    links: [{ rel: "canonical", href: `${site.url}/about` }],
   }),
   component: About,
 });

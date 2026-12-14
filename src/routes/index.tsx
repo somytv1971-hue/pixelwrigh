@@ -13,7 +13,7 @@ import { clientStats, faqs, processSteps, site, testimonials, topServices, whyCo
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${site.name} — ${site.tagline}` },
+      { title: "Md Radyan — Web Development, SaaS & AI Automation" },
       {
         name: "description",
         content:
@@ -25,6 +25,7 @@ export const Route = createFileRoute("/")({
         content: "Websites, e-commerce, SaaS and automation built by a small senior team.",
       },
     ],
+    links: [{ rel: "canonical", href: site.url }],
   }),
   component: Index,
 });

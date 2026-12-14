@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${site.name} — ${site.tagline}` },
+      { title: "Md Radyan — Web Development, SaaS & AI Automation" },
       {
         name: "description",
         content:
@@ -96,6 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: site.name },
       { name: "google-site-verification", content: "jeWFAVQi7kz9JS2WXf8eMeGrxl8WndF1yKBpqFg2hDY" },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: site.url },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -125,12 +126,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <meta name="google-site-verification" content="jeWFAVQi7kz9JS2WXf8eMeGrxl8WndF1yKBpqFg2hDY" />
-        <title>Md Radyan — Web Development, SaaS &amp; AI Automation</title>
-        <link rel="icon" type="image/png" href="/pixelwright.png" />
-        <link rel="icon" type="image/svg+xml" href="/pixelwright.svg" />
-        <link rel="shortcut icon" type="image/png" href="/pixelwright.png" />
-        <link rel="apple-touch-icon" href="/pixelwright.png" />
         <HeadContent />
       </head>
       <body>

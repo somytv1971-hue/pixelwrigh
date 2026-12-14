@@ -19,6 +19,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: `Contact — ${site.name}` },
       { property: "og:description", content: "Hey! Tell us all the things about your project." },
     ],
+    links: [{ rel: "canonical", href: `${site.url}/contact` }],
   }),
   component: Contact,
 });

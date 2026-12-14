@@ -23,7 +23,9 @@ export const Route = createFileRoute("/services/$slug")({
         { name: "description", content: service.intro.slice(0, 155) },
         { property: "og:title", content: `${service.name} — ${site.name}` },
         { property: "og:description", content: service.short },
+        { property: "og:url", content: `${site.url}/services/${service.slug}` },
       ],
+      links: [{ rel: "canonical", href: `${site.url}/services/${service.slug}` }],
     };
   },
   component: ServiceDetail,
