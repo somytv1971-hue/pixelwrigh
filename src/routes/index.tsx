@@ -319,8 +319,14 @@ function Faq() {
 }
 
 function Index() {
-  const { data: projects = [] } = useQuery({ queryKey: ["projects"], queryFn: () => fetchProjects() });
-  const { data: posts = [] } = useQuery({ queryKey: ["posts", 3], queryFn: () => fetchPublishedPosts(3) });
+  const { data: projects = [], isLoading: projectsLoading } = useQuery({
+    queryKey: ["projects"],
+    queryFn: () => fetchProjects(),
+  });
+  const { data: posts = [], isLoading: postsLoading } = useQuery({
+    queryKey: ["posts", 3],
+    queryFn: () => fetchPublishedPosts(3),
+  });
 
   return (
     <main>
@@ -341,11 +347,14 @@ function Index() {
               </Reveal>
             ))}
           </div>
-          {projects.length === 0 && (
+          {projectsLoading && (
+            <p className="mt-10 text-sm text-muted-foreground">Loading selected work…</p>
+          )}
+          {!projectsLoading && projects.length === 0 && (
             <div className="mt-10">
               <EmptyState
-                title="Projects will appear here"
-                hint="Add your first project from the admin panel and it shows up instantly."
+                title="Case studies are being updated"
+                hint="Open the live projects below, or message us for recent examples in your industry."
               />
             </div>
           )}
@@ -425,9 +434,13 @@ function Index() {
               </Reveal>
             ))}
           </div>
-          {posts.length === 0 && (
+          {postsLoading && <p className="mt-10 text-sm text-muted-foreground">Loading articles…</p>}
+          {!postsLoading && posts.length === 0 && (
             <div className="mt-10">
-              <EmptyState title="No articles published yet" hint="Write your first post in the admin panel." />
+              <EmptyState
+                title="Articles are being updated"
+                hint="New guides on websites, SaaS and AI automation are published regularly."
+              />
             </div>
           )}
         </div>

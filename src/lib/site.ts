@@ -172,7 +172,7 @@ export const budgets = ["1-5k", "5-10k", "10-25k", "25-50k", "> 50k"];
 export const faqs = [
   {
     q: "What does a typical website project look like?",
-    a: "Discovery and positioning, then design directions, then build and QA. Most marketing sites run 3-6 weeks end to end, with a weekly demo so nothing is a surprise.",
+    a: "Discovery and positioning, then design directions, then build and QA. A standard marketing site is delivered in 7–14 days; larger builds are phased, with a weekly demo so nothing is a surprise.",
   },
   {
     q: "How do you price projects?",

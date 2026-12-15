@@ -104,8 +104,8 @@ function ServiceDetail() {
           {!isLoading && projects.length === 0 && (
             <div className="mt-8">
               <EmptyState
-                title="No projects added for this service yet"
-                hint="Upload work for this service from the admin panel."
+                title="Examples for this service are being updated"
+                hint="Message us and we will share recent live work relevant to your project."
               />
             </div>
           )}

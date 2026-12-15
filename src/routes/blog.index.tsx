@@ -68,7 +68,10 @@ function BlogIndex() {
 
         {!isLoading && visible.length === 0 && (
           <div className="mt-10">
-            <EmptyState title="No posts published yet" hint="Write your first article in the admin panel." />
+            <EmptyState
+              title="No articles in this topic yet"
+              hint="Try another topic above, or check back soon for new guides."
+            />
           </div>
         )}
       </div>
