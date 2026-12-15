@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { Markdown } from "@/components/site/Markdown";
@@ -8,6 +8,16 @@ import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
+    const aliases: Record<string, string> = {
+      "crm-system-for-small-business": "crm-automation-for-small-businesses-complete-guide",
+      "landing-page-that-converts": "landing-page-design-for-small-businesses-complete-guide",
+      "web-development-services-2026": "web-development-for-small-businesses-complete-guide",
+      "messenger-automation-business": "messenger-chatbots-for-small-businesses-complete-guide",
+      "no-code-web-automation-tools-for-small-business-the-ultimate-guide-to-saving-ti":
+        "-no-code-web-automation-tools-for-small-business-the-ultimate-guide-to-saving-ti",
+    };
+    const canonical = aliases[params.slug];
+    if (canonical) throw redirect({ to: "/blog/$slug", params: { slug: canonical }, statusCode: 301 });
     const post = await fetchPostBySlug(params.slug);
     if (!post || post.status !== "published") throw notFound();
     return { post };
