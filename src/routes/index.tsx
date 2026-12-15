@@ -165,7 +165,7 @@ function Hero() {
         </motion.div>
 
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-6 text-sm font-semibold text-white/85">
-          Websites from $1,000 · 7–14 days · Fixed price in writing
+          7–14 days delivery · Fixed price agreed in writing before we start
         </motion.p>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.5 }} className="mt-4">
           <a href="https://wa.me/8801568793292" target="_blank" rel="noreferrer" className="text-sm font-semibold text-white underline underline-offset-4">Chat on WhatsApp</a>
@@ -442,7 +442,7 @@ function Index() {
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
               Full-stack developer (React, Next.js, Node.js) and AI automation builder based in Dhaka, Bangladesh,
               working with clients worldwide. Every project is fixed-price, in writing, with weekly demos —
-              websites from $1,000, delivered in 7–14 days.
+              delivered in 7–14 days for standard sites.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="https://www.linkedin.com/in/md-radyan20" target="_blank" rel="noreferrer" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold">LinkedIn</a>

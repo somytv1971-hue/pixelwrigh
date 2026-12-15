@@ -120,7 +120,7 @@ function Contact() {
           <br />
           <Words text="the things" className="text-gradient" />
         </h1>
-        <p className="mt-6 text-base text-muted-foreground">Websites from $1,000 · 7–14 days · Fixed price. Prefer chat? <a className="font-semibold underline underline-offset-4" href="https://wa.me/8801568793292" target="_blank" rel="noreferrer">WhatsApp us</a> or <a className="font-semibold underline underline-offset-4" href={site.meetingUrl} target="_blank" rel="noreferrer">book a free call</a>.</p>
+        <p className="mt-6 text-base text-muted-foreground">Standard sites in 7–14 days, fixed price agreed in writing. Prefer chat? <a className="font-semibold underline underline-offset-4" href="https://wa.me/8801568793292" target="_blank" rel="noreferrer">WhatsApp us</a> or <a className="font-semibold underline underline-offset-4" href={site.meetingUrl} target="_blank" rel="noreferrer">book a free call</a>.</p>
 
         <form onSubmit={submit} className="mt-16 space-y-14">
           <fieldset>
