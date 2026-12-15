@@ -213,7 +213,7 @@ export const testimonials = [
     quote: "AI lead-management tool that captures, qualifies and follows up with prospects automatically, so no inquiry sits unanswered.",
     client: "LeadAgent AI",
     role: "Live SaaS / automation build",
-    href: "https://profound-squirrel-b288f6.netlify.app/",
+    href: "https://leadagent-ai-real-mdradyan30-4922s-projects.vercel.app/",
   },
   {
     quote: "Full e-commerce storefront with product catalog, cart and checkout flow, built with React and Node.js.",
