@@ -6,6 +6,8 @@ import { formatDate } from "@/lib/content";
 import { Tilt } from "@/components/site/Motion";
 import { MaskReveal } from "@/components/site/Reveal";
 
+const stripMarkdown = (text?: string | null) => text?.replace(/\*\*/g, "") ?? "";
+
 export function ProjectCard({ project }: { project: Project }) {
   const body = (
     <>
@@ -27,7 +29,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="mt-5 flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h3 className="text-lg font-semibold">
-            <span className="story-link">{project.title}</span>
+            <span className="story-link">{stripMarkdown(project.title)}</span>
           </h3>
           <motion.p
             className="mt-1 line-clamp-2 text-sm text-muted-foreground"
@@ -36,7 +38,7 @@ export function ProjectCard({ project }: { project: Project }) {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            {project.summary}
+            {stripMarkdown(project.summary)}
           </motion.p>
         </div>
         <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1.5" />

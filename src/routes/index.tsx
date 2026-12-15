@@ -63,13 +63,13 @@ function HeroLabelReel() {
   }, []);
 
   return (
-    <div className="mt-8 flex items-center justify-center gap-6">
+    <div className="mt-8 flex flex-nowrap items-center justify-center gap-3 sm:gap-6">
       {scenes.map((s, idx) => (
         <motion.button
           key={s.label}
           type="button"
           onClick={() => setI(idx)}
-          className={`relative text-xs font-semibold uppercase tracking-[0.22em] transition-colors duration-300 ${idx === i ? "text-white" : "text-white/35 hover:text-white/55"
+          className={`relative whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 sm:text-xs sm:tracking-[0.22em] ${idx === i ? "text-white" : "text-white/35 hover:text-white/55"
             }`}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
