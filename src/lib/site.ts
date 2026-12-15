@@ -11,8 +11,11 @@ export const site = {
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61593384363062" },
     { label: "Instagram", href: "https://www.instagram.com/mdradyan30/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/md-radyan20/" },
     { label: "X", href: "https://x.com/MlRizwan" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/md-radyan20" },
+    { label: "YouTube", href: "https://www.youtube.com/@WorldLensbyRizwan" },
+    { label: "GitHub", href: "https://github.com/mdradyan30" },
+    { label: "Reddit", href: "https://www.reddit.com/user/mdradyan/" },
   ],
 };
 

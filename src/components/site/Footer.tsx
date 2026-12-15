@@ -1,22 +1,36 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Calendar, Facebook, Instagram, Linkedin } from "lucide-react";
+import { ArrowUpRight, Calendar, Facebook, Github, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Magnetic } from "@/components/site/Motion";
 import { Words } from "@/components/site/Reveal";
 import { Logo } from "./Logo";
 import { site, topServices } from "@/lib/site";
 
-function SocialIcon({ label }: { label: string }) {
-  if (label === "Facebook") return <Facebook className="h-4 w-4" />;
-  if (label === "Instagram") return <Instagram className="h-4 w-4" />;
-  if (label === "LinkedIn") return <Linkedin className="h-4 w-4" />;
+export function SocialIcon({ label }: { label: string }) {
+  if (label === "Facebook") return <Facebook className="h-4 w-4" aria-hidden="true" />;
+  if (label === "Instagram") return <Instagram className="h-4 w-4" aria-hidden="true" />;
+  if (label === "LinkedIn") return <Linkedin className="h-4 w-4" aria-hidden="true" />;
+  if (label === "YouTube") return <Youtube className="h-4 w-4" aria-hidden="true" />;
+  if (label === "GitHub") return <Github className="h-4 w-4" aria-hidden="true" />;
+  if (label === "Reddit") {
+    return (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+        <path d="M12 8.2 15.8 4.6" />
+        <circle cx="18" cy="4" r="1.6" fill="currentColor" stroke="none" />
+        <ellipse cx="12" cy="14.5" rx="7.5" ry="5.8" />
+        <circle cx="9.2" cy="14" r="1.05" fill="currentColor" stroke="none" />
+        <circle cx="14.8" cy="14" r="1.05" fill="currentColor" stroke="none" />
+        <path d="M9 17.2c.9.8 1.9 1.2 3 1.2s2.1-.4 3-1.2" />
+      </svg>
+    );
+  }
   if (label === "Twitter" || label === "X") {
     return (
-      <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+      <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
       </svg>
     );
   }
-  return <Linkedin className="h-4 w-4" />;
+  return <Linkedin className="h-4 w-4" aria-hidden="true" />;
 }
 
 export function Footer() {
@@ -99,14 +113,15 @@ export function Footer() {
           <p className="min-w-0 text-xs text-white/50">
             © {site.year}, {site.name} · {site.tagline}
           </p>
-          <div className="flex shrink-0 gap-2">
+          <div className="flex shrink-0 flex-wrap justify-end gap-2">
             {site.socials.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
                 target="_blank"
-                rel="noreferrer"
-                aria-label={s.label}
+                rel="noopener noreferrer"
+                aria-label={`${s.label} (opens in new tab)`}
+                title={s.label}
                 className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-white/25 hover:text-white"
               >
                 <SocialIcon label={s.label} />
