@@ -449,7 +449,7 @@ function Index() {
 
       <section className="px-5 py-24 lg:px-8">
         <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[260px_minmax(0,1fr)]">
-          <img src="/contact-avatar.jpg" alt="Md Radyan, founder of MD Radyan" className="aspect-square w-full max-w-[260px] rounded-3xl object-cover" loading="lazy" />
+          <img src="/founder-md-radyan.svg" alt="Md Radyan, founder of MD Radyan" width={780} height={780} className="aspect-square w-full max-w-[260px] rounded-3xl object-cover" loading="lazy" />
           <div>
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Talk to the builder, not a salesperson</p>
             <h2 className="display-xl mt-3 text-4xl sm:text-5xl">Md Radyan</h2>
