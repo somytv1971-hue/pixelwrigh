@@ -37,7 +37,8 @@ export const submitLead = createServerFn({ method: 'POST' })
 
     try {
       const { sendTemplateEmail } = await import('@/lib/email-templates/send-email')
-      await sendTemplateEmail('lead-notification', '', {
+      await Promise.race([
+        sendTemplateEmail('lead-notification', '', {
         idempotencyKey: `lead-notification-${leadId}`,
         replyTo: data.email,
         templateData: {
@@ -48,7 +49,11 @@ export const submitLead = createServerFn({ method: 'POST' })
           interests: data.interests,
           submittedAt: submittedAt.toUTCString(),
         },
-      })
+        }),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('notification email timeout')), 3000),
+        ),
+      ])
     } catch (err) {
       // The lead is saved; notification failure must not break the submission.
       console.error('[leads] notification email failed', err)
