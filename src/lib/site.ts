@@ -2,8 +2,8 @@ export const site = {
   name: "Md Radyan",
   url: "https://mdradyan.com",
   tagline: "Digital design & development agency",
-  email: "",
-  phone: "",
+  email: "radyan@mdradyan.com",
+  phone: "+8801568793292",
   meetingUrl: "https://calendly.com/rjrisuan/30min",
   office: "Global Remote Team | Available across US, UK & Australian Timezones",
   officeLabel: "GLOBAL REACH",
@@ -201,28 +201,22 @@ export const processSteps = [
 
 export const testimonials = [
   {
-    quote:
-      "mdradyan completed a rebranding of our company website. The quality of the team's work exceeded my expectations, and since completion we have won a number of awards.",
-    client: "Zelt",
-    role: "HR platform",
+    quote: "Interactive map of all 64 districts of Bangladesh with population density data, built with Leaflet and GeoJSON. One of five live Web GIS projects in our portfolio.",
+    client: "Bangladesh District Map",
+    role: "Live Web GIS project",
+    href: "https://bangladesh-district-map-mdradyan30-4922s-projects.vercel.app",
   },
   {
-    quote:
-      "We worked with the mdradyan team over a several month project on a complete website rehaul, that included new copy, design, and code. Several things stood out in our interaction.",
-    client: "LoanPro",
-    role: "Modern credit platform",
+    quote: "AI lead-management tool that captures, qualifies and follows up with prospects automatically, so no inquiry sits unanswered.",
+    client: "LeadAgent AI",
+    role: "Live SaaS / automation build",
+    href: "https://profound-squirrel-b288f6.netlify.app/",
   },
   {
-    quote:
-      "mdradyan was engaged in developing our website and additional marketing materials, including theming and various creative assignments. Their efforts were highly satisfactory.",
-    client: "Potion",
-    role: "Video personalisation",
-  },
-  {
-    quote:
-      "They moved faster than our in-house team and still shipped the most polished product surface we've ever launched. The handover documentation alone was worth it.",
-    client: "Northwind",
-    role: "Logistics SaaS",
+    quote: "Full e-commerce storefront with product catalog, cart and checkout flow, built with React and Node.js.",
+    client: "SunCart",
+    role: "Live e-commerce build",
+    href: "https://assignment-8-f.vercel.app/",
   },
 ];
 

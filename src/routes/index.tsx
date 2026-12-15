@@ -120,10 +120,10 @@ function Hero() {
         </motion.p>
 
         <h1 className="display-xl text-[3rem] text-white sm:text-[4.5rem] lg:text-[6rem]">
-          <Words text="Digital design &" />
+          <Words text="A website that" />
           <br />
           <span className="bg-gradient-to-r from-violet via-fuchsia to-cyan bg-clip-text text-transparent">
-            <Words text="development agency" />
+            <Words text="wins you clients" />
           </span>
         </h1>
 
@@ -133,8 +133,7 @@ function Hero() {
           transition={{ delay: 0.15, duration: 0.5 }}
           className="mx-auto mt-7 max-w-xl text-base text-white/60 sm:text-lg"
         >
-          We design and build digital products, brands and websites for companies ready to move beyond the
-          ordinary.
+          Websites, e-commerce, SaaS and AI automation for small businesses — built to convert visitors into customers, not just look good.
         </motion.p>
 
         <motion.div
@@ -160,11 +159,19 @@ function Hero() {
               className="group relative flex items-center overflow-hidden rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm"
             >
               <span className="absolute inset-0 translate-y-full bg-white/10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
-              <span className="relative">Explore services</span>
+              <span className="relative">Book a free call</span>
             </Link>
           </Magnetic>
         </motion.div>
 
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-6 text-sm font-semibold text-white/85">
+          Websites from $1,000 · 7–14 days · Fixed price in writing
+        </motion.p>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.5 }} className="mt-4">
+          <a href="https://wa.me/8801568793292" target="_blank" rel="noreferrer" className="text-sm font-semibold text-white underline underline-offset-4">Chat on WhatsApp</a>
+          <span className="mx-3 text-white/40">·</span>
+          <a href={site.meetingUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold text-white underline underline-offset-4">Book a free call</a>
+        </motion.div>
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -214,6 +221,9 @@ function ClientCard({
         <p className="mt-1 text-[0.7rem] uppercase tracking-[0.18em] text-muted-foreground">
           {testimonial.role}
         </p>
+        <a href={testimonial.href} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">
+          View live project <ArrowRight className="h-3.5 w-3.5" />
+        </a>
       </figcaption>
     </motion.figure>
   );
@@ -229,7 +239,7 @@ function Clients() {
       <div className="mx-auto max-w-6xl">
         <Reveal y={18}>
           <h2 className="display-xl text-center text-4xl sm:text-5xl lg:text-6xl">
-            <Words text="Trusted by our clients" />
+            <Words text="Live work you can open" />
           </h2>
         </Reveal>
 
@@ -420,6 +430,26 @@ function Index() {
               <EmptyState title="No articles published yet" hint="Write your first post in the admin panel." />
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="px-5 py-24 lg:px-8">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[260px_minmax(0,1fr)]">
+          <img src="/contact-avatar.jpg" alt="Md Radyan, founder of MD Radyan" className="aspect-square w-full max-w-[260px] rounded-3xl object-cover" loading="lazy" />
+          <div>
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Talk to the builder, not a salesperson</p>
+            <h2 className="display-xl mt-3 text-4xl sm:text-5xl">Md Radyan</h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+              Full-stack developer (React, Next.js, Node.js) and AI automation builder based in Dhaka, Bangladesh,
+              working with clients worldwide. Every project is fixed-price, in writing, with weekly demos —
+              websites from $1,000, delivered in 7–14 days.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="https://www.linkedin.com/in/md-radyan20" target="_blank" rel="noreferrer" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold">LinkedIn</a>
+              <a href="https://wa.me/8801568793292" target="_blank" rel="noreferrer" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold">WhatsApp</a>
+              <a href="mailto:radyan@mdradyan.com" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold">radyan@mdradyan.com</a>
+            </div>
+          </div>
         </div>
       </section>
 

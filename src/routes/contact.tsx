@@ -70,13 +70,13 @@ function Contact() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !phone.trim() || !details.trim()) {
-      toast.error("Full name, email, phone and project details are required.");
+    if (!name.trim() || !email.trim() || !details.trim()) {
+      toast.error("Full name, email and project details are required.");
       return;
     }
     const metaLines = [
       company.trim() ? `Company: ${company.trim()}` : null,
-      `Phone: ${phone.trim()}`,
+      phone.trim() ? `Phone: ${phone.trim()}` : null,
       website.trim() ? `Website: ${website.trim()}` : null,
     ].filter(Boolean);
     const fullMessage = `${metaLines.join("\n")}\n\n${details.trim()}`;
@@ -120,6 +120,7 @@ function Contact() {
           <br />
           <Words text="the things" className="text-gradient" />
         </h1>
+        <p className="mt-6 text-base text-muted-foreground">Websites from $1,000 · 7–14 days · Fixed price. Prefer chat? <a className="font-semibold underline underline-offset-4" href="https://wa.me/8801568793292" target="_blank" rel="noreferrer">WhatsApp us</a> or <a className="font-semibold underline underline-offset-4" href={site.meetingUrl} target="_blank" rel="noreferrer">book a free call</a>.</p>
 
         <form onSubmit={submit} className="mt-16 space-y-14">
           <fieldset>
@@ -167,9 +168,8 @@ function Contact() {
                 />
               </label>
               <label className="block">
-                <span className={labelClass}>Phone *</span>
+                <span className={labelClass}>Phone (optional)</span>
                 <input
-                  required
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
