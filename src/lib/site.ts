@@ -11,7 +11,7 @@ export const site = {
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61593384363062" },
     { label: "Instagram", href: "https://www.instagram.com/mdradyan30/" },
-    { label: "Twitter", href: "https://x.com/MdRisuan" },
+    { label: "X", href: "https://x.com/MlRizwan" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/md-radyan20" },
   ],
 };
