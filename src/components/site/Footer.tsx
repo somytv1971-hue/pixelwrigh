@@ -109,11 +109,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center gap-5 text-center sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:text-left">
-          <p className="w-full min-w-0 text-xs leading-relaxed text-white/50 sm:w-auto">
-            © {site.year}, {site.name} · {site.tagline}
-          </p>
-          <div className="flex shrink-0 flex-nowrap justify-center gap-1 min-[400px]:gap-2 sm:justify-end">
+        <div className="mt-16 flex flex-col items-center gap-5 text-center">
+          <div className="flex shrink-0 flex-nowrap justify-center gap-1 min-[400px]:gap-2">
             {site.socials.map((s) => (
               <a
                 key={s.label}
@@ -128,6 +125,9 @@ export function Footer() {
               </a>
             ))}
           </div>
+          <p className="w-full min-w-0 text-xs leading-relaxed text-white/50">
+            © {site.year}, {site.name} · {site.tagline}
+          </p>
         </div>
       </div>
     </footer>
