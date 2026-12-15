@@ -462,7 +462,7 @@ function Index() {
               <a href="https://wa.me/8801568793292" target="_blank" rel="noopener noreferrer" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold">WhatsApp</a>
               <a href="mailto:radyan@mdradyan.com" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold">radyan@mdradyan.com</a>
             </div>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-nowrap gap-1 min-[400px]:gap-2">
               {site.socials.map((s) => (
                 <a
                   key={s.label}
@@ -471,7 +471,7 @@ function Index() {
                   rel="noopener noreferrer"
                   aria-label={`${s.label} (opens in new tab)`}
                   title={s.label}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-border transition-all duration-300 hover:-translate-y-0.5 hover:bg-foreground hover:text-background"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-border transition-all duration-300 hover:-translate-y-0.5 hover:bg-foreground hover:text-background sm:h-10 sm:w-10"
                 >
                   <SocialIcon label={s.label} />
                 </a>

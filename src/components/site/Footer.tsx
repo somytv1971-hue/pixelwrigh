@@ -109,11 +109,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6">
-          <p className="min-w-0 text-xs text-white/50">
+        <div className="mt-16 flex flex-col items-center gap-5 text-center sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:text-left">
+          <p className="w-full min-w-0 text-xs leading-relaxed text-white/50 sm:w-auto">
             © {site.year}, {site.name} · {site.tagline}
           </p>
-          <div className="flex shrink-0 flex-wrap justify-end gap-2">
+          <div className="flex shrink-0 flex-nowrap justify-center gap-1 min-[400px]:gap-2 sm:justify-end">
             {site.socials.map((s) => (
               <a
                 key={s.label}
@@ -122,7 +122,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label={`${s.label} (opens in new tab)`}
                 title={s.label}
-                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-white/25 hover:text-white"
+                className="grid h-9 w-9 place-items-center rounded-full bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-white/25 hover:text-white sm:h-10 sm:w-10"
               >
                 <SocialIcon label={s.label} />
               </a>
