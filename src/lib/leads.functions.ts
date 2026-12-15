@@ -19,24 +19,26 @@ export const submitLead = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
 
-    const { data: inserted, error } = await supabaseAdmin
-      .from('leads')
-      .insert({
-        name: data.name,
-        email: data.email,
-        message: data.message,
-        budget: data.budget,
-        interests: data.interests,
-      })
-      .select('id, created_at')
-      .single()
+    // Public insert is allowed by RLS, but public SELECT is not. Asking
+    // PostgREST to return the inserted row therefore fails the whole
+    // submission. Supply the id ourselves and insert without returning it.
+    const leadId = crypto.randomUUID()
+    const submittedAt = new Date()
+    const { error } = await supabaseAdmin.from('leads').insert({
+      id: leadId,
+      name: data.name,
+      email: data.email,
+      message: data.message,
+      budget: data.budget,
+      interests: data.interests,
+    })
 
     if (error) throw new Error(error.message)
 
     try {
       const { sendTemplateEmail } = await import('@/lib/email-templates/send-email')
       await sendTemplateEmail('lead-notification', '', {
-        idempotencyKey: `lead-notification-${inserted.id}`,
+        idempotencyKey: `lead-notification-${leadId}`,
         replyTo: data.email,
         templateData: {
           name: data.name,
@@ -44,7 +46,7 @@ export const submitLead = createServerFn({ method: 'POST' })
           message: data.message,
           budget: data.budget,
           interests: data.interests,
-          submittedAt: new Date(inserted.created_at).toUTCString(),
+          submittedAt: submittedAt.toUTCString(),
         },
       })
     } catch (err) {
